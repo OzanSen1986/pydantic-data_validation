@@ -22,8 +22,8 @@ class User(BaseModel):
         populate_by_name=True,
         strict = True,
         extra = "allow",
-        #validate_assignment=True,
-        frozen = False,
+        validate_assignment=True,
+        #frozen = False,
     )
     
     uid: UUID = Field(alias ="id", default_factory=uuid4)
@@ -44,7 +44,7 @@ class User(BaseModel):
     @classmethod
     def validate_username(cls, v: str) -> str:
         if not v.replace("_", "").isalpha():
-            raise ValueError("Username must be alphanumeric (undescores allowed)")
+            raise ValueError("Username must be alphanumeric (underscores allowed)")
         return v.lower()
     
     @field_validator("website", mode="before")
@@ -98,35 +98,36 @@ class UserRegistration(BaseModel):
         return self
     
 
-user_data = {
-    "id":"9ef85e65-1e36-34ab-9812-f3c478f7673e",
-    "user_name": "Ozan_Sen",
-    "email": "ozanokan@gmail.com",
-    "age": 39,
-    "password": "aleko1903BjK",
-    "notes": "Champions, Black Eagles ..."
-}
+# user_data = {
+#     "id":"9ef85e65-1e36-34ab-9812-f3c478f7673e",
+#     "user_name": "Ozan_Sen",
+#     "email": "ozanokan@gmail.com",
+#     "age": 39,
+#     "password": "aleko1903BjK",
+#     "notes": "Champions, Black Eagles ..."
+# }
 
-user = User.model_validate_json(json.dumps(user_data))
-user.email = "ozaleko@gmail.com" # assignment to email field after data-validation.
-print(user.model_dump_json(indent=2))
+# user = User.model_validate_json(json.dumps(user_data))
+# user.email = "ozaleko@gmail.com" # assignment to email field after data-validation.
+# print(user.model_dump_json(indent=2))
 
 
 # try:
 #     registration = UserRegistration(
 #         email = "ozanokan@gmail.com",
-#         password="aleko1903BjK",
-#         confirm_password ="alekom1904bjj"
+#         password="oz_wizard_5454",
+#         confirm_password ="oz_wizard_5454"
 #     )
+#     print('Passwords confirmation completed...')
 # except ValidationError as e:
-#     print(e) 
+#     print(e)
 
 # post_data = {
 #     "title": "Pydantic Models is super useful",
 #     "content": "Pydantic makes you feel happy...",
 #     "slug": "pydantic-models",
 #     "author": {
-#         "username": "ozansen",
+#         "user_name": "ozansen",
 #         "email": "ozanokan@gmail.com",
 #         "age": 39,
 #         "password": "aleko1903BjK",
@@ -146,7 +147,7 @@ print(user.model_dump_json(indent=2))
 # }
 
 # post = BlogPost.model_validate(post_data)
-# print(post.model_dump_json(indent=2))
+# print(post.model_dump_json(indent=2, by_alias = True))
 
 
 # user = User(
